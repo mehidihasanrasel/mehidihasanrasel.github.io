@@ -59,8 +59,8 @@ const texts = [
   'Excel Automation Expert',
   'Google Sheets Specialist',
   'Data Dashboard Designer',
-  'VBA Macro Developer',
-  'Power Query Analyst',
+  
+  'Power Query & Data Analysis Expert',
 ];
 let ti = 0, ci = 0, deleting = false;
 const typedEl = document.getElementById('typed-text');
@@ -1006,4 +1006,370 @@ lightModeBtn.addEventListener('click', () => {
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+})();
+/* ══════════════════════════════════════════
+   NEW UNIQUE FEATURES JS
+══════════════════════════════════════════ */
+
+/* ── 1. MORPHING LIQUID BACKGROUND (WebGL Canvas) ── */
+(function() {
+  const hero = document.getElementById('home');
+  if (!hero) return;
+  const canvas = document.createElement('canvas');
+  canvas.id = 'liquidCanvas';
+  hero.insertBefore(canvas, hero.firstChild);
+  const ctx = canvas.getContext('2d');
+  let W, H, t = 0, mx = 0.5, my = 0.5;
+
+  function resize() { W = canvas.width = hero.offsetWidth; H = canvas.height = hero.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    mx = (e.clientX - r.left) / W;
+    my = (e.clientY - r.top) / H;
+  });
+
+  const blobs = [
+    { x:0.3, y:0.4, r:0.35, vx:0.0008, vy:0.0005, c0:'#10b981', c1:'#6366f1' },
+    { x:0.7, y:0.6, r:0.3,  vx:-0.0006,vy:0.0007, c0:'#ec4899', c1:'#6366f1' },
+    { x:0.5, y:0.3, r:0.25, vx:0.0004, vy:-0.0009,c0:'#0ea5e9', c1:'#10b981' },
+  ];
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    t += 0.005;
+    blobs.forEach((b, i) => {
+      b.x += Math.sin(t * 0.7 + i) * b.vx + (mx - b.x) * 0.0003;
+      b.y += Math.cos(t * 0.5 + i) * b.vy + (my - b.y) * 0.0003;
+      b.x = Math.max(0.1, Math.min(0.9, b.x));
+      b.y = Math.max(0.1, Math.min(0.9, b.y));
+      const cx = b.x * W, cy = b.y * H;
+      const r = b.r * Math.min(W, H);
+      const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      grd.addColorStop(0, b.c0 + 'aa');
+      grd.addColorStop(0.5, b.c1 + '44');
+      grd.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      const pts = 8;
+      for (let p = 0; p <= pts; p++) {
+        const a = (p / pts) * Math.PI * 2;
+        const wave = 1 + 0.15 * Math.sin(a * 3 + t + i * 2);
+        const px = cx + Math.cos(a) * r * wave;
+        const py = cy + Math.sin(a) * r * wave;
+        p === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = grd;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── 2. 3D TILT CARD EFFECT ── */
+(function() {
+  document.querySelectorAll('.proj-card').forEach(card => {
+    // Add shine layer
+    const shine = document.createElement('div');
+    shine.className = 'tilt-shine';
+    card.appendChild(shine);
+
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const tiltX = ((y - cy) / cy) * 12;
+      const tiltY = ((cx - x) / cx) * 12;
+      card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.04,1.04,1.04)`;
+      card.style.boxShadow = `${-tiltY*2}px ${tiltX*2}px 40px rgba(99,102,241,0.3)`;
+      shine.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.12) 0%, transparent 60%)`;
+      shine.style.opacity = '1';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.boxShadow = '';
+      shine.style.opacity = '0';
+    });
+  });
+})();
+
+/* ── 3. AMBIENT MUSIC TOGGLE ── */
+(function() {
+  const wrap = document.getElementById('musicWrap');
+  const btn  = document.getElementById('musicBtn');
+  if (!btn) return;
+
+  // Generate lo-fi audio with Web Audio API
+  let ctx2, playing = false, gainNode, oscList = [];
+
+  function createLofi() {
+    ctx2 = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = ctx2.createGain();
+    gainNode.gain.setValueAtTime(0.05, ctx2.currentTime);
+    gainNode.connect(ctx2.destination);
+
+    // Simple chord progression: Am - F - C - G
+    const chords = [
+      [220, 261.63, 329.63], // Am
+      [174.61, 220, 261.63], // F
+      [130.81, 164.81, 196], // C
+      [196, 246.94, 293.66], // G
+    ];
+
+    let chordIdx = 0;
+    function playChord() {
+      if (!playing) return;
+      oscList.forEach(o => { try { o.stop(); } catch(e){} });
+      oscList = [];
+      chords[chordIdx].forEach(freq => {
+        const osc = ctx2.createOscillator();
+        const gain2 = ctx2.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx2.currentTime);
+        gain2.gain.setValueAtTime(0.018, ctx2.currentTime);
+        gain2.gain.exponentialRampToValueAtTime(0.001, ctx2.currentTime + 3);
+        osc.connect(gain2);
+        gain2.connect(gainNode);
+        osc.start();
+        osc.stop(ctx2.currentTime + 3.5);
+        oscList.push(osc);
+      });
+      chordIdx = (chordIdx + 1) % chords.length;
+      setTimeout(playChord, 3200);
+    }
+    playChord();
+  }
+
+  btn.addEventListener('click', () => {
+    if (!playing) {
+      playing = true;
+      if (!ctx2) createLofi();
+      else { gainNode.gain.setValueAtTime(0.05, ctx2.currentTime); }
+      wrap.classList.remove('paused');
+      btn.title = 'Pause Music';
+    } else {
+      playing = false;
+      if (gainNode) gainNode.gain.setValueAtTime(0, ctx2.currentTime);
+      oscList.forEach(o => { try { o.stop(); } catch(e){} });
+      oscList = [];
+      wrap.classList.add('paused');
+      btn.title = 'Play Music';
+    }
+  });
+})();
+
+/* ── 4. CHATBOT ── */
+(function() {
+  const toggle   = document.getElementById('chatbotToggle');
+  const box      = document.getElementById('chatbotBox');
+  const closeBtn = document.getElementById('chatbotClose');
+  const messages = document.getElementById('chatbotMessages');
+  const input    = document.getElementById('chatbotInput');
+  const sendBtn  = document.getElementById('chatbotSend');
+  const badge    = document.getElementById('chatbotBadge');
+  const quickWrap = document.getElementById('chatbotQuick');
+  if (!toggle) return;
+
+  const KB = {
+    services: "📊 I offer:\n• Excel Dashboard Design\n• Sales & HR Report Automation\n• Power Query Data Transformation\n• Depot Performance Reports\n• Daily Cash Flow Systems\n• Data Cleaning & Analysis",
+    experience: "💼 Mehidi has 8+ years of experience at Navana Pharmaceuticals PLC as a Data Specialist. He's built 16+ complex Excel systems including payroll, sales, depot performance and territory management.",
+    contact: "📞 You can reach Mehidi at:\n• Phone: +8801944-717795\n• Email: imrasel51@gmail.com\n• WhatsApp: +880 1540-725111\n• Fiverr: fiverr.com/mdrasel912",
+    price: "💰 Fiverr Pricing:\n• Basic: $10 (Simple dashboard)\n• Standard: $25 (Multi-sheet + Power Query)\n• Premium: $50 (Full automation system)\n\nMessage me for custom quotes!",
+  };
+
+  const auto = {
+    hello: "👋 Hello! Great to meet you. How can I help?",
+    hi: "👋 Hi there! Ask me about Mehidi's services, experience or pricing.",
+    excel: "📊 Mehidi is an Excel expert with 8+ years experience. VLOOKUP, Power Query, Dashboards — you name it!",
+    dashboard: "📈 Mehidi builds interactive Excel dashboards with KPIs, pivot tables, charts and slicers. Beautiful and functional!",
+    salary: "💰 Yes! Mehidi can build automated salary & payroll systems with attendance tracking.",
+    available: "✅ Mehidi is currently available for freelance projects. Check the Availability Calendar below or contact him directly!",
+    github: "🔗 GitHub: github.com/mehidihasanrasel — you can see his public projects there.",
+  };
+
+  let open = false;
+
+  function addMsg(text, type) {
+    const div = document.createElement('div');
+    div.className = `chat-msg ${type}`;
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble';
+    bubble.style.whiteSpace = 'pre-line';
+    bubble.textContent = text;
+    div.appendChild(bubble);
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function showTyping() {
+    const div = document.createElement('div');
+    div.className = 'chat-msg bot';
+    div.id = 'typingIndicator';
+    div.innerHTML = '<div class="chat-typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+  }
+
+  function botReply(userText) {
+    const lower = userText.toLowerCase();
+    let reply = "🤔 I'm not sure about that. Try asking about services, experience, pricing or contact info!";
+    for (const [key, val] of Object.entries(auto)) {
+      if (lower.includes(key)) { reply = val; break; }
+    }
+    showTyping();
+    setTimeout(() => { removeTyping(); addMsg(reply, 'bot'); }, 900);
+  }
+
+  toggle.addEventListener('click', () => {
+    open = !open;
+    box.classList.toggle('open', open);
+    if (open) { badge.style.display = 'none'; }
+  });
+  closeBtn.addEventListener('click', () => { open = false; box.classList.remove('open'); });
+
+  sendBtn.addEventListener('click', () => {
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    input.value = '';
+    botReply(text);
+  });
+  input.addEventListener('keypress', e => { if (e.key === 'Enter') sendBtn.click(); });
+
+  document.querySelectorAll('.quick-btn').forEach(btn2 => {
+    btn2.addEventListener('click', () => {
+      const q = btn2.dataset.q;
+      const answer = KB[q] || "Sorry, I don't know that!";
+      addMsg(btn2.textContent, 'user');
+      showTyping();
+      setTimeout(() => { removeTyping(); addMsg(answer, 'bot'); }, 800);
+      quickWrap.style.display = 'none';
+    });
+  });
+})();
+
+/* ── 5. AVAILABILITY CALENDAR ── */
+(function() {
+  const grid       = document.getElementById('calGrid');
+  const monthYear  = document.getElementById('calMonthYear');
+  const prevBtn    = document.getElementById('calPrev');
+  const nextBtn    = document.getElementById('calNext');
+  const selected   = document.getElementById('calSelected');
+  if (!grid) return;
+
+  const bookedDays = [3, 8, 12, 15, 22, 25];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  let cur = new Date();
+  let curMonth = cur.getMonth();
+  let curYear  = cur.getFullYear();
+
+  function render() {
+    grid.innerHTML = '';
+    monthYear.textContent = `${months[curMonth]} ${curYear}`;
+    const first = new Date(curYear, curMonth, 1).getDay();
+    const days  = new Date(curYear, curMonth + 1, 0).getDate();
+    const today = new Date();
+
+    for (let i = 0; i < first; i++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day empty'; grid.appendChild(el);
+    }
+    for (let d = 1; d <= days; d++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day'; el.textContent = d;
+      const isToday = d === today.getDate() && curMonth === today.getMonth() && curYear === today.getFullYear();
+      const isPast  = new Date(curYear, curMonth, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const isBooked = bookedDays.includes(d);
+      const isWeekend = [0,6].includes(new Date(curYear, curMonth, d).getDay());
+
+      if (isToday)       el.classList.add('today');
+      else if (isPast)   el.classList.add('past');
+      else if (isBooked || isWeekend) el.classList.add('booked');
+      else {
+        el.classList.add('available');
+        el.addEventListener('click', () => {
+          document.querySelectorAll('.cal-day').forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+          selected.innerHTML = `<div class="cal-sel-icon">✅</div><div class="cal-sel-text" style="color:var(--green)">Selected: ${months[curMonth]} ${d}, ${curYear} — <a href="#contact" style="color:var(--purple)">Book Now</a></div>`;
+        });
+      }
+      grid.appendChild(el);
+    }
+  }
+
+  prevBtn.addEventListener('click', () => { curMonth--; if (curMonth < 0) { curMonth = 11; curYear--; } render(); });
+  nextBtn.addEventListener('click', () => { curMonth++; if (curMonth > 11) { curMonth = 0; curYear++; } render(); });
+  render();
+})();
+
+/* ── 6. ACHIEVEMENT BADGE POPUPS ── */
+(function() {
+  const popup = document.getElementById('achievementPopup');
+  const icon  = document.getElementById('achIcon');
+  const title = document.getElementById('achTitle');
+  const desc  = document.getElementById('achDesc');
+  if (!popup) return;
+
+  const achievements = [
+    { section: 'about',        emoji: '👋', t: 'Explorer!',         d: 'You discovered Mehidi\'s story!' },
+    { section: 'skills',       emoji: '🎯', t: 'Skill Scout!',      d: 'You explored the skill set!' },
+    { section: 'projects',     emoji: '🏆', t: 'Project Hunter!',   d: 'You found 9 real Excel projects!' },
+    { section: 'availability', emoji: '📅', t: 'Schedule Finder!',  d: 'You\'re ready to book!' },
+    { section: 'contact',      emoji: '🚀', t: 'Ready to Launch!',  d: 'Let\'s build something amazing!' },
+  ];
+  const shown = new Set();
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id = e.target.id;
+      const ach = achievements.find(a => a.section === id);
+      if (!ach || shown.has(id)) return;
+      shown.add(id);
+      icon.textContent  = ach.emoji;
+      title.textContent = ach.t;
+      desc.textContent  = ach.d;
+      popup.classList.add('show');
+      setTimeout(() => popup.classList.remove('show'), 3500);
+    });
+  }, { threshold: 0.4 });
+
+  achievements.forEach(a => {
+    const el = document.getElementById(a.section) || document.querySelector(`#${a.section}`);
+    if (el) obs.observe(el);
+  });
+})();
+
+/* ── 7. CV DOWNLOAD BUTTON ANIMATION ── */
+(function() {
+  const cvBtn = document.getElementById('cvDownloadBtn');
+  if (!cvBtn) return;
+  cvBtn.addEventListener('click', () => {
+    cvBtn.style.transform = 'scale(0.95)';
+    setTimeout(() => { cvBtn.style.transform = ''; }, 200);
+  });
+})();
+
+/* ── 8. MAGNETIC BUTTON EFFECT ── */
+(function() {
+  document.querySelectorAll('.btn-primary, .btn-hire').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) translateY(-3px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
 })();

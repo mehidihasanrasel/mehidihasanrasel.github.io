@@ -41,7 +41,7 @@
 <div class="cursor-follower" id="cursor-follower"></div>
 
 <!-- ───── NAV ───── -->
-<nav id="navbar">
+<nav id="naformular">
   <div class="nav-inner">
     <a class="nav-logo" href="#home"><span>MH</span>Rasel</a>
     <ul class="nav-links" id="navLinks">
@@ -141,7 +141,7 @@
 
       <div class="hero-actions">
         <a href="#projects" class="btn-primary">View My Work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        <a href="https://canva.link/u77bagjlbwd2rf0" class="btn-secondary" target="_blank">View My CV</a>
+        <a href="https://canva.link/u77bagjlbwd2rf0" class="btn-cv-download" target="_blank" id="cvDownloadBtn"><span class="cv-icon">📄</span><span class="cv-text">Download CV</span><span class="cv-ripple"></span></a>
       </div>
 
       <div class="hero-socials">
@@ -245,7 +245,7 @@
 
         <div class="about-highlights">
           <div class="ahl"><div class="ahl-dot"></div>Custom formula-driven dashboards</div>
-          <div class="ahl"><div class="ahl-dot"></div>VBA macros & process automation</div>
+          <div class="ahl"><div class="ahl-dot"></div>Power Query macros & process automation</div>
           <div class="ahl"><div class="ahl-dot"></div>Power Query data transformation</div>
           <div class="ahl"><div class="ahl-dot"></div>Advanced charts & visualizations</div>
         </div>
@@ -666,6 +666,47 @@
 </section>
 
 <!-- ───── CONTACT ───── -->
+
+<!-- ── AVAILABILITY CALENDAR ── -->
+<div class="cal-section" id="availability">
+  <div class="container">
+    <div class="cal-inner">
+      <div class="cal-left">
+        <div class="section-tag">Availability</div>
+        <h2 class="section-heading">Book a <span class="gradient-text">Consultation</span></h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem">
+          Choose an available date and let's discuss your Excel project. I respond within 24 hours.
+        </p>
+        <div class="cal-legend">
+          <div class="leg-item"><div class="leg-dot available"></div> Available</div>
+          <div class="leg-item"><div class="leg-dot booked"></div> Booked</div>
+          <div class="leg-item"><div class="leg-dot today"></div> Today</div>
+        </div>
+        <div class="cal-selected" id="calSelected">
+          <div class="cal-sel-icon">📅</div>
+          <div class="cal-sel-text">Select a date to book</div>
+        </div>
+        <a href="#contact" class="btn-primary" style="margin-top:1.2rem;display:inline-flex">
+          Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="cal-right">
+        <div class="cal-widget">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" id="calPrev">‹</button>
+            <div class="cal-month-year" id="calMonthYear">April 2026</div>
+            <button class="cal-nav-btn" id="calNext">›</button>
+          </div>
+          <div class="cal-days-header">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <section id="contact" class="section contact-section">
   <div class="container">
     <div class="contact-grid">
@@ -753,5 +794,61 @@
 <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 
 <script src="script.js"></script>
+
+<!-- ── MUSIC TOGGLE ── -->
+<div class="music-wrap" id="musicWrap">
+  <button class="music-btn" id="musicBtn" title="Toggle Music">
+    <div class="music-icon" id="musicIcon">
+      <span class="bar b1"></span>
+      <span class="bar b2"></span>
+      <span class="bar b3"></span>
+      <span class="bar b4"></span>
+    </div>
+  </button>
+  <div class="music-label" id="musicLabel">Lo-Fi Music</div>
+</div>
+
+<!-- ── MINI CHATBOT ── -->
+<div class="chatbot-wrap" id="chatbotWrap">
+  <button class="chatbot-toggle" id="chatbotToggle" title="Chat with Rasel Bot">
+    <span class="chatbot-icon">💬</span>
+    <span class="chatbot-badge" id="chatbotBadge">1</span>
+  </button>
+  <div class="chatbot-box" id="chatbotBox">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">MR</div>
+      <div>
+        <div class="chatbot-name">Rasel Bot 🤖</div>
+        <div class="chatbot-status"><span class="status-dot"></span> Online</div>
+      </div>
+      <button class="chatbot-close" id="chatbotClose">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="chat-msg bot">
+        <div class="chat-bubble">👋 Hi! I'm Rasel Bot. Ask me anything about Mehidi Hasan Rasel's work!</div>
+      </div>
+    </div>
+    <div class="chatbot-quick" id="chatbotQuick">
+      <button class="quick-btn" data-q="services">📊 Services</button>
+      <button class="quick-btn" data-q="experience">💼 Experience</button>
+      <button class="quick-btn" data-q="contact">📞 Contact</button>
+      <button class="quick-btn" data-q="price">💰 Pricing</button>
+    </div>
+    <div class="chatbot-input-wrap">
+      <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Type a message..." />
+      <button class="chatbot-send" id="chatbotSend">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ACHIEVEMENT POPUP ── -->
+<div class="achievement-popup" id="achievementPopup">
+  <div class="ach-icon" id="achIcon">🏆</div>
+  <div class="ach-content">
+    <div class="ach-title" id="achTitle">Achievement Unlocked!</div>
+    <div class="ach-desc" id="achDesc">You discovered something!</div>
+  </div>
+</div>
+
 </body>
 </html>

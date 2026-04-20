@@ -1577,3 +1577,315 @@ body.loading {
   #progressPill { right: 16px; bottom: 80px; }
   .pp-section, .pp-time { display: none; }
 }
+/* ══════════════════════════════════════════
+   NEW UNIQUE FEATURES CSS
+══════════════════════════════════════════ */
+
+/* ── 1. MUSIC TOGGLE ── */
+.music-wrap {
+  position: fixed; bottom: 140px; left: 28px;
+  z-index: 500; display: flex; align-items: center; gap: 10px;
+}
+.music-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--surface); border: 1.5px solid var(--border);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: var(--trans); box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.music-btn:hover { border-color: var(--green); transform: scale(1.1); }
+.music-icon { display: flex; align-items: flex-end; gap: 2px; height: 20px; }
+.bar {
+  width: 3px; background: var(--green); border-radius: 2px;
+  animation: barDance 0.8s ease-in-out infinite alternate;
+}
+.b1 { height: 8px;  animation-delay: 0s; }
+.b2 { height: 16px; animation-delay: 0.15s; }
+.b3 { height: 12px; animation-delay: 0.3s; }
+.b4 { height: 6px;  animation-delay: 0.45s; }
+@keyframes barDance {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1); }
+}
+.music-wrap.paused .bar { animation-play-state: paused; opacity: 0.4; }
+.music-label {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 50px; padding: 0.3rem 0.8rem;
+  font-size: 0.72rem; color: var(--text-muted);
+  opacity: 0; transform: translateX(-10px);
+  transition: var(--trans); white-space: nowrap;
+  pointer-events: none;
+}
+.music-wrap:hover .music-label { opacity: 1; transform: translateX(0); }
+
+/* ── 2. CV DOWNLOAD BUTTON ── */
+.btn-cv-download {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--text);
+  border: 1.5px solid var(--border);
+  padding: 0.85rem 2rem; border-radius: 50px;
+  font-family: inherit; font-weight: 500; font-size: 0.95rem;
+  cursor: pointer; transition: var(--trans); text-decoration: none;
+  position: relative; overflow: hidden;
+}
+.btn-cv-download:hover {
+  border-color: var(--green); color: var(--green);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16,185,129,0.25);
+}
+.cv-icon { font-size: 1rem; animation: cvBounce 2s ease-in-out infinite; }
+@keyframes cvBounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+.cv-ripple {
+  position: absolute; inset: 0; border-radius: 50px;
+  background: rgba(16,185,129,0.1);
+  transform: scale(0); opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.btn-cv-download:hover .cv-ripple { transform: scale(1); opacity: 1; }
+
+/* ── 3. 3D TILT CARDS ── */
+.proj-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.proj-card .proj-info { transform: translateZ(20px); }
+.tilt-shine {
+  position: absolute; inset: 0; border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none; opacity: 0; transition: opacity 0.3s;
+}
+.proj-card:hover .tilt-shine { opacity: 1; }
+
+/* ── 4. MORPHING LIQUID BG ── */
+#liquidCanvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; opacity: 0.35; pointer-events: none;
+}
+
+/* ── 5. CHATBOT ── */
+.chatbot-wrap {
+  position: fixed; bottom: 32px; right: 88px;
+  z-index: 600;
+}
+.chatbot-toggle {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--grad); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+  transition: var(--trans); position: relative;
+}
+.chatbot-toggle:hover { transform: scale(1.1); }
+.chatbot-badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--pink); color: #fff;
+  font-size: 0.65rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.2); }
+}
+.chatbot-icon { font-size: 1.3rem; }
+.chatbot-box {
+  position: absolute; bottom: 68px; right: 0;
+  width: 320px; background: var(--bg2);
+  border: 1px solid var(--border); border-radius: 20px;
+  overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  transform: scale(0.8) translateY(20px);
+  transform-origin: bottom right;
+  opacity: 0; pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+}
+.chatbot-box.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+.chatbot-header {
+  background: var(--grad); padding: 1rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.chatbot-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800; color: #fff;
+}
+.chatbot-name { font-size: 0.9rem; font-weight: 700; color: #fff; }
+.chatbot-status { font-size: 0.72rem; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 4px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+.chatbot-close {
+  margin-left: auto; background: none; border: none; color: rgba(255,255,255,0.7);
+  font-size: 1rem; cursor: pointer;
+}
+.chatbot-messages {
+  height: 220px; overflow-y: auto; padding: 1rem;
+  display: flex; flex-direction: column; gap: 0.7rem;
+  scrollbar-width: thin;
+}
+.chat-msg { display: flex; }
+.chat-msg.user { justify-content: flex-end; }
+.chat-bubble {
+  max-width: 80%; padding: 0.6rem 0.9rem;
+  border-radius: 16px; font-size: 0.83rem; line-height: 1.5;
+}
+.chat-msg.bot .chat-bubble {
+  background: var(--surface); color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.user .chat-bubble {
+  background: var(--grad); color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.chatbot-quick {
+  display: flex; gap: 6px; flex-wrap: wrap; padding: 0 1rem 0.8rem;
+}
+.quick-btn {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text-muted); border-radius: 50px;
+  padding: 0.3rem 0.8rem; font-size: 0.75rem;
+  cursor: pointer; transition: var(--trans); font-family: inherit;
+}
+.quick-btn:hover { border-color: var(--purple); color: var(--white); }
+.chatbot-input-wrap {
+  display: flex; gap: 8px; padding: 0.8rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.chatbot-input {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 50px; padding: 0.5rem 1rem;
+  color: var(--white); font-family: inherit; font-size: 0.85rem;
+  outline: none;
+}
+.chatbot-input:focus { border-color: var(--purple); }
+.chatbot-send {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--grad); border: none; color: #fff;
+  cursor: pointer; font-size: 0.9rem; transition: var(--trans);
+  display: flex; align-items: center; justify-content: center;
+}
+.chatbot-send:hover { transform: scale(1.1); }
+.chat-typing {
+  display: flex; align-items: center; gap: 4px; padding: 0.5rem 0.9rem;
+  background: var(--surface); border-radius: 16px; border-bottom-left-radius: 4px;
+  width: fit-content;
+}
+.typing-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--text-muted); animation: typing 1s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%,100%{ transform: translateY(0); opacity: 0.4; }
+  50%{ transform: translateY(-4px); opacity: 1; }
+}
+
+/* ── 6. AVAILABILITY CALENDAR ── */
+.cal-section {
+  padding: 80px 5%; background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.cal-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.cal-legend { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+.leg-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text-muted); }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+.leg-dot.available { background: var(--green); }
+.leg-dot.booked    { background: var(--pink); }
+.leg-dot.today     { background: var(--yellow); }
+.cal-selected {
+  display: flex; align-items: center; gap: 0.8rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1rem;
+}
+.cal-sel-icon { font-size: 1.5rem; }
+.cal-sel-text { font-size: 0.9rem; color: var(--text-muted); }
+.cal-widget {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 1.5rem;
+}
+.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.cal-nav-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--border);
+  color: var(--white); font-size: 1.1rem; cursor: pointer; transition: var(--trans);
+}
+.cal-nav-btn:hover { background: var(--purple); border-color: var(--purple); }
+.cal-month-year { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; color: var(--white); }
+.cal-days-header {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  text-align: center; margin-bottom: 0.5rem;
+}
+.cal-days-header span { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; padding: 4px 0; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day {
+  aspect-ratio: 1; border-radius: 8px; font-size: 0.8rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: default; transition: var(--trans); color: var(--text-muted);
+}
+.cal-day.empty { background: transparent; }
+.cal-day.available {
+  background: rgba(16,185,129,0.12); color: var(--green);
+  cursor: pointer; border: 1px solid rgba(16,185,129,0.2);
+}
+.cal-day.available:hover { background: var(--green); color: #000; transform: scale(1.1); }
+.cal-day.booked { background: rgba(236,72,153,0.1); color: var(--pink); }
+.cal-day.today { background: var(--yellow); color: #000; font-weight: 800; }
+.cal-day.selected { background: var(--grad); color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(99,102,241,0.4); }
+.cal-day.past { opacity: 0.3; }
+
+/* ── 7. ACHIEVEMENT POPUP ── */
+.achievement-popup {
+  position: fixed; bottom: 32px; left: 32px;
+  background: var(--surface); border: 1px solid rgba(245,158,11,0.4);
+  border-radius: 16px; padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  z-index: 8000; box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transform: translateX(-120%); transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  min-width: 280px;
+}
+.achievement-popup.show { transform: translateX(0); }
+.ach-icon { font-size: 2rem; animation: achSpin 0.5s ease; }
+@keyframes achSpin {
+  from { transform: scale(0) rotate(-180deg); }
+  to   { transform: scale(1) rotate(0deg); }
+}
+.ach-title { font-weight: 700; color: var(--yellow); font-size: 0.9rem; margin-bottom: 2px; }
+.ach-desc  { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ── 8. MICRO INTERACTIONS ── */
+.nav-links a { transition: all 0.25s cubic-bezier(0.4,0,0.2,1); }
+.nav-links a:hover { letter-spacing: 0.5px; }
+
+.skill-card { transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+.skill-card:hover { transform: translateY(-8px) scale(1.02); }
+
+.btn-primary { transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.btn-primary:hover { transform: translateY(-3px) scale(1.02); }
+
+.social-link:hover { transform: translateY(-4px) rotate(5deg); }
+
+.acard { transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.acard:hover { transform: translateX(10px) scale(1.02); }
+
+.cc-card { transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.cc-card:hover { transform: translateX(8px); }
+
+/* Magnetic button effect */
+.btn-primary, .btn-cv-download, .btn-hire {
+  transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Input focus micro interaction */
+.cf-input { transition: all 0.3s ease; }
+.cf-input:focus { transform: scale(1.01); }
+
+@media (max-width: 768px) {
+  .cal-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .chatbot-box { width: 280px; }
+  .music-wrap { bottom: 100px; left: 16px; }
+  .chatbot-wrap { right: 72px; bottom: 24px; }
+}
